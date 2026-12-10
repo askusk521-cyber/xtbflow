@@ -393,6 +393,31 @@
       "bytes": 1008
     },
     {
+      "path": "configs/single_ended/arm1_x1_loss.json",
+      "sha256": "6a769bd40a0df115b982436fd678707041fa0487937caa8e2deb7e1f03b07f41",
+      "bytes": 1169
+    },
+    {
+      "path": "configs/single_ended/arm2_sym.json",
+      "sha256": "6e42a418678a73a05a6ef5ce8b213029d59cf119e37a9f8d5a15deb6434926ae",
+      "bytes": 1121
+    },
+    {
+      "path": "configs/single_ended/arm3_full_conformer.json",
+      "sha256": "456c047e2319be466a4d4fd59ba9fa1c1511c6bdad0a4db738a978c3df8cef46",
+      "bytes": 1264
+    },
+    {
+      "path": "configs/single_ended/arm4_graph_harmonic.json",
+      "sha256": "4de81a39e9c94123cfbf9276602987c932246f7241a8829e2a142d6e176e14b2",
+      "bytes": 1266
+    },
+    {
+      "path": "configs/single_ended/simulator.json",
+      "sha256": "6c0af07296ea4c18a02e41eb6f9a14e2e4aa12fcca4b4fff735a31a97a7d3ddb",
+      "bytes": 819
+    },
+    {
       "path": "configs/task.yaml",
       "sha256": "497be8a98bebc3c52b402877a0039ef0be0caa27c282507cd97ace36e4a92b0a",
       "bytes": 2838
@@ -1803,6 +1828,41 @@
       "bytes": 10488
     },
     {
+      "path": "scripts/se_eval_catalog.py",
+      "sha256": "4b65ba480b64704ddb00c28417039715b5fefc7d9d68bf9f687fc575ff1886dd",
+      "bytes": 8099
+    },
+    {
+      "path": "scripts/se_eval_simulator.py",
+      "sha256": "d05b3a0d578f793151e6aa0938e06d5d996a92b231688601380f51ac0c1f49f0",
+      "bytes": 5991
+    },
+    {
+      "path": "scripts/se_explore_network.py",
+      "sha256": "e13aeb1f2aa4555813024c438b5b825dbe9f513f1a7903af88236bb0be3d2eff",
+      "bytes": 18492
+    },
+    {
+      "path": "scripts/se_predict_simulator_on_candidates.py",
+      "sha256": "e4a03126c08ef1a5d910f320e3b29f743dc052c26cf35b83535bd709ece9ccb6",
+      "bytes": 4176
+    },
+    {
+      "path": "scripts/se_train_sampler.py",
+      "sha256": "ce01d5954c7e0b7a25e71570d006fd04c6ae20281164c6645c69b9d4fd0cb33a",
+      "bytes": 9822
+    },
+    {
+      "path": "scripts/se_train_simulator.py",
+      "sha256": "dfe384a7744fb7896875c68be5098af7b7a74205a72fecd277050d0247516cd2",
+      "bytes": 9203
+    },
+    {
+      "path": "scripts/se_verify_physical.py",
+      "sha256": "1f3135e1c81c8b439f06e91cd5afd796d9795f78816dcaf1f0323d6d8c1217d3",
+      "bytes": 19518
+    },
+    {
       "path": "scripts/update_run_status.py",
       "sha256": "510bcc89308652572c6b135c88382ad3efd11439d9e9bdb736e9f79d0efe940f",
       "bytes": 14749
@@ -2163,6 +2223,56 @@
       "bytes": 6421
     },
     {
+      "path": "src/xtbflow/single_ended/__init__.py",
+      "sha256": "a82e65aec1c5c0946337a17461d5db59aae998e607e79a0ec2ad7b6d44887420",
+      "bytes": 3096
+    },
+    {
+      "path": "src/xtbflow/single_ended/backbone.py",
+      "sha256": "cea189b84d0d685da5ff167d98d6e6d3aec1c2ea0acbb5160f7519ea305bf490",
+      "bytes": 11265
+    },
+    {
+      "path": "src/xtbflow/single_ended/data.py",
+      "sha256": "df8124cf91352684c8fa3554788e577e0fb0a8c8bfa8438c9ddb74a05b4f241d",
+      "bytes": 12817
+    },
+    {
+      "path": "src/xtbflow/single_ended/explorer.py",
+      "sha256": "56d6e9605f7da7fcad51863beb80ac0efd4d01f5d8f593117b6378d7d975d9cd",
+      "bytes": 9115
+    },
+    {
+      "path": "src/xtbflow/single_ended/graph_features.py",
+      "sha256": "aeadea9fedb750450759661045668910732f62a192b6b94149caf8cbb092297a",
+      "bytes": 12828
+    },
+    {
+      "path": "src/xtbflow/single_ended/metrics.py",
+      "sha256": "8ddc240cfadca89ead413d91c1b8c098359fde46339d11715d75e329f95f20b9",
+      "bytes": 9700
+    },
+    {
+      "path": "src/xtbflow/single_ended/sampler.py",
+      "sha256": "a4b19c882cbe8e49990ffee8013b78e3095963611e8744a8868848fd6b041173",
+      "bytes": 18041
+    },
+    {
+      "path": "src/xtbflow/single_ended/screening.py",
+      "sha256": "ebeb55f56ccbe32f074c8f367935465d2289db88cae4fd74637bffccc53bc70a",
+      "bytes": 8546
+    },
+    {
+      "path": "src/xtbflow/single_ended/simulator.py",
+      "sha256": "b926351752e49ab170670fe6dcebe1e055db26757a7fdbbaddc03ac6177997de",
+      "bytes": 9468
+    },
+    {
+      "path": "src/xtbflow/single_ended/verifier.py",
+      "sha256": "fdb04a6713762106a600039e12f0b06e22ce453878b7700d45b774393b793189",
+      "bytes": 14192
+    },
+    {
       "path": "src/xtbflow/training/__init__.py",
       "sha256": "aa6e636ad88203568a9e022a5e65f45887988a9e3061799ee21eaf968b7a0408",
       "bytes": 933
@@ -2491,6 +2601,11 @@
       "path": "tests/test_saddle_guidance.py",
       "sha256": "80376ebff131aeae4c1c36cdaf0c66c9031863ca3f98895d97dc9f17710e5059",
       "bytes": 4324
+    },
+    {
+      "path": "tests/test_single_ended.py",
+      "sha256": "693837b227f88379615137bc531d05388ab96dff068ec7e7129ff57ed024ea6d",
+      "bytes": 12921
     },
     {
       "path": "tests/test_stage_projection.py",

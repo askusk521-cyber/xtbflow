@@ -413,6 +413,11 @@
       "bytes": 1266
     },
     {
+      "path": "configs/single_ended/arm5_full_conformer_nosym.json",
+      "sha256": "05589acbfb40fb515465c43b4a357a7f5ab6b9b9f88459797b363f427299e2d9",
+      "bytes": 1336
+    },
+    {
       "path": "configs/single_ended/simulator.json",
       "sha256": "6c0af07296ea4c18a02e41eb6f9a14e2e4aa12fcca4b4fff735a31a97a7d3ddb",
       "bytes": 819

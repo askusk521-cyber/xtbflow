@@ -409,6 +409,31 @@ def main() -> None:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    # Save optimized 3D geometries for downstream DFT single-point cross-validation and 3D plotting.
+    geoms_payload = {
+        "schema": "xtbflow-kinetic-network-geoms/v1",
+        "z": z.tolist(),
+        "nodes": {
+            sid: {
+                "connectivity_key": n.connectivity_key,
+                "energy_hartree": n.energy_hartree,
+                "x_opt": n.x_opt,
+            }
+            for sid, n in net.nodes.items()
+        },
+        "edges": [
+            {
+                "edge_id": e.edge_id,
+                "source_id": e.source_id,
+                "target_id": e.target_id,
+                "barrier_kcal": e.barrier_kcal,
+                "imag_freq_cm1": e.imag_freq_cm1,
+                "x_ts_opt": e.x_ts_opt,
+            }
+            for e in net.edges
+        ],
+    }
+    args.out.with_suffix(".geoms.json").write_text(json.dumps(geoms_payload), encoding="utf-8")
     print(json.dumps({
         "seed_formula": summary["seed_formula"],
         "seed_smiles_r": summary["seed_smiles_r"],

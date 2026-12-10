@@ -2269,8 +2269,8 @@
     },
     {
       "path": "src/xtbflow/single_ended/verifier.py",
-      "sha256": "fdb04a6713762106a600039e12f0b06e22ce453878b7700d45b774393b793189",
-      "bytes": 14192
+      "sha256": "e2adbbf4bdd78df9286517d74e6f0a6f7834dc45dbe008f02b4ce27c2d037df9",
+      "bytes": 16656
     },
     {
       "path": "src/xtbflow/training/__init__.py",

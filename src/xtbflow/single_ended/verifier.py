@@ -13,6 +13,8 @@ from __future__ import annotations
 import contextlib
 import os
 from pathlib import Path
+import signal
+import threading
 import time
 from typing import Any
 
@@ -92,16 +94,45 @@ def is_strict_first_order_saddle(freqs_cm1: np.ndarray, *, imag_cutoff_cm1: floa
     return len(neg_strong) == 1 and len(neg_other) == 1
 
 
+class CoordinateExplosionError(RuntimeError):
+    """Raised when molecular geometry dissociates/explodes beyond physical span."""
+
+
+class CandidateTimeoutError(RuntimeError):
+    """Raised when a single candidate exceeds its bounded wall-time budget."""
+
+
 class PotentialEngine:
     """Common Hartree/Bohr energy, gradient, and Hessian interface."""
 
     name: str = "base"
 
-    def __init__(self, z: np.ndarray, *, charge: int = 0, multiplicity: int = 1) -> None:
+    def __init__(
+        self,
+        z: np.ndarray,
+        *,
+        charge: int = 0,
+        multiplicity: int = 1,
+        max_span_angstrom: float = 50.0,
+        deadline_monotonic: float | None = None,
+    ) -> None:
         self.z = np.asarray(z, dtype=np.int64)
         self.charge = int(charge)
         self.multiplicity = int(multiplicity)
+        self.max_span_angstrom = float(max_span_angstrom)
+        self.deadline_monotonic = deadline_monotonic
         self.calls = 0
+
+    def _guard_coords_and_budget(self, coords_bohr: np.ndarray) -> np.ndarray:
+        if self.deadline_monotonic is not None and time.monotonic() > self.deadline_monotonic:
+            raise CandidateTimeoutError("candidate exceeded bounded wall-time budget")
+        coords_ang = np.asarray(coords_bohr, dtype=np.float64).reshape(-1, 3) * ANGSTROM_PER_BOHR
+        if not np.isfinite(coords_ang).all():
+            raise CoordinateExplosionError("non-finite coordinates encountered")
+        span = float(np.ptp(coords_ang, axis=0).max()) if len(coords_ang) > 0 else 0.0
+        if span > self.max_span_angstrom:
+            raise CoordinateExplosionError(f"molecular span {span:.1f} A exceeded {self.max_span_angstrom:.1f} A")
+        return coords_ang
 
     def energy_gradient_bohr(self, coords_bohr: np.ndarray) -> tuple[float, np.ndarray]:
         raise NotImplementedError
@@ -140,7 +171,7 @@ class AIMNet2Engine(PotentialEngine):
         self.name = model_name
 
     def energy_gradient_bohr(self, coords_bohr: np.ndarray) -> tuple[float, np.ndarray]:
-        coords_ang = np.asarray(coords_bohr, dtype=np.float64).reshape(-1, 3) * ANGSTROM_PER_BOHR
+        coords_ang = self._guard_coords_and_budget(coords_bohr)
         res = self.calc(
             {"coord": coords_ang, "numbers": self.z, "charge": float(self.charge), "mult": float(self.multiplicity)},
             forces=True,
@@ -168,6 +199,7 @@ class GFN2Engine(PotentialEngine):
     def energy_gradient_bohr(self, coords_bohr: np.ndarray) -> tuple[float, np.ndarray]:
         from tblite.interface import Calculator
 
+        self._guard_coords_and_budget(coords_bohr)
         coords = np.asarray(coords_bohr, dtype=np.float64).reshape(-1, 3)
         uhf = int(self.multiplicity - 1)
         calc = Calculator("GFN2-xTB", self.z.astype(np.int32), coords, charge=self.charge, uhf=uhf)
@@ -254,13 +286,27 @@ def verify_ts_candidate(
     imag_cutoff_cm1: float = -50.0,
     ts_maxiter: int = 120,
     irc_maxiter: int = 150,
-    end_maxiter: int = 80,
+    end_maxiter: int = 60,
+    candidate_timeout_s: float = 120.0,
 ) -> dict[str, Any]:
     """Full ReactNexus S6.2 TS opt -> Hessian freq -> bidirectional IRC -> endpoint match."""
     work_dir = Path(work_dir).resolve()
     work_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
+    prev_deadline = engine.deadline_monotonic
+    engine.deadline_monotonic = t0 + float(candidate_timeout_s) if candidate_timeout_s > 0 else None
     calls_before = engine.calls
+    use_alarm = (
+        candidate_timeout_s > 0
+        and hasattr(signal, "SIGALRM")
+        and threading.current_thread() is threading.main_thread()
+    )
+    prev_alarm_handler = None
+    if use_alarm:
+        def _alarm_handler(_signum: int, _frame: Any) -> None:
+            raise CandidateTimeoutError(f"candidate exceeded {candidate_timeout_s:.0f}s SIGALRM timeout")
+        prev_alarm_handler = signal.signal(signal.SIGALRM, _alarm_handler)
+        signal.alarm(max(1, int(round(candidate_timeout_s))))
     z = engine.z
     heavy_idx = np.flatnonzero(z > 1)
     x_init = np.asarray(x_ts_init, dtype=np.float64)
@@ -291,6 +337,11 @@ def verify_ts_candidate(
     }
 
     def _finish(status: str) -> dict[str, Any]:
+        if use_alarm:
+            signal.alarm(0)
+            if prev_alarm_handler is not None:
+                signal.signal(signal.SIGALRM, prev_alarm_handler)
+        engine.deadline_monotonic = prev_deadline
         out["status"] = status
         out["gradient_calls"] = int(engine.calls - calls_before)
         out["wall_seconds"] = float(time.monotonic() - t0)
@@ -373,6 +424,12 @@ def verify_ts_candidate(
         if conn["label"] == "both_R":
             return _finish("RETURN_TO_REACTANT_BOTH_R")
         return _finish("OFF_REACTANT_NO_R")
+    except CoordinateExplosionError as exc:
+        out["error"] = str(exc)
+        return _finish("COORDINATE_EXPLOSION")
+    except CandidateTimeoutError as exc:
+        out["error"] = str(exc)
+        return _finish("CANDIDATE_TIMEOUT")
     except Exception as exc:
         out["error"] = f"{type(exc).__name__}: {exc}"
         return _finish("ENGINE_ERROR")

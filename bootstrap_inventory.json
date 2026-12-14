@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "fb00348c06d92314326bdcc7a60ebaa7f1f71a670816724abc81a4c266dd595c",
-      "bytes": 5559
+      "sha256": "91a8f61539d4f02dd2437269ca0dbcacd6fb0f368587457af0f3da03e2c60908",
+      "bytes": 13184
     },
     {
       "path": "archive/README.md",
@@ -579,8 +579,8 @@
     },
     {
       "path": "docs/STATUS_ZH.md",
-      "sha256": "2274a5e288cd7b518ec938f32a4a807c0e53e57f20abb4f94da83a71d4a328df",
-      "bytes": 14115
+      "sha256": "9f54bc4726331aabb3a554eb2117bbb5e012508e84ceecc45cb92782194bf737",
+      "bytes": 16304
     },
     {
       "path": "docs/TRACK_B_DATA_GATE.md",

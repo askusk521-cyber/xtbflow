@@ -19,8 +19,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "06e09f7152626e2091948a485d87180ac3dcd27d8595e0ba5bf56bac6feed813",
-      "bytes": 4621
+      "sha256": "52b1ab6c72de505be5331541f5271fa281871c37afa9351c7422872cc5340f50",
+      "bytes": 15221
     },
     {
       "path": "MVP_RELEASE_PR.md",
@@ -1421,6 +1421,11 @@
       "path": "docs/research/NARROWED_STUDY_REPORT_20261111.md",
       "sha256": "739479b0faed4e68bae04ec32ac66e5731a684af000ecbbbcde26dff99bad2cc",
       "bytes": 14912
+    },
+    {
+      "path": "docs/research/V2_SINGLE_ENDED_RLVR_PLAN.md",
+      "sha256": "78718310e9f89ba6a4e9147f517168808a47464b0ebaf822b2f35a4b75694da5",
+      "bytes": 10502
     },
     {
       "path": "docs/sources.md",

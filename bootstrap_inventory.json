@@ -1549,8 +1549,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "72c21abff938a0be24b9a8a951cfb6dad716a10015e9601175b4836dfaa5eb98",
-      "bytes": 1306
+      "sha256": "3e10909ceba8e76e49fa3f7cc00dcb9e66ef72b21029be2cae2875cdef081093",
+      "bytes": 1352
     },
     {
       "path": "schemas/calculator_protocol.schema.json",

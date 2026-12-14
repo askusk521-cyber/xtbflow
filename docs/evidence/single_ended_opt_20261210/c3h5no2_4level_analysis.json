@@ -1,0 +1,1258 @@
+{
+  "schema": "xtbflow.network_4level_validation.v1",
+  "network_file": "net_C3H5NO2_oxazolidinone_geoms.json",
+  "seed_formula": "C3H5NO2",
+  "seed_smiles": "O=C1NCCO1",
+  "dft_method": "PySCF 2.14.0 RKS wB97X/6-31G(d) single-point on AIMNet2-rxn optimized geometries",
+  "dft_converged": "80/80",
+  "dft_wall_seconds": 85.84,
+  "accuracy_vs_dft_wb97x_631gd": {
+    "aimnet2_rxn": {
+      "nodes_rel_17": {
+        "mae_kcal": 5.81,
+        "rmse_kcal": 6.88,
+        "bias_kcal": -5.78,
+        "pearson_r": 0.9894,
+        "spearman_rho": 0.9387
+      },
+      "ts_rel_62": {
+        "mae_kcal": 7.27,
+        "rmse_kcal": 8.18,
+        "bias_kcal": -7.27,
+        "pearson_r": 0.9815,
+        "spearman_rho": 0.9349
+      },
+      "step_barriers_62": {
+        "mae_kcal": 5.44,
+        "rmse_kcal": 6.67,
+        "bias_kcal": -4.48,
+        "pearson_r": 0.9749,
+        "spearman_rho": 0.9718
+      }
+    },
+    "aimnet2_wb97m_d3": {
+      "nodes_rel_17": {
+        "mae_kcal": 4.97,
+        "rmse_kcal": 5.77,
+        "bias_kcal": -4.31,
+        "pearson_r": 0.9907,
+        "spearman_rho": 0.9363
+      },
+      "ts_rel_62": {
+        "mae_kcal": 4.38,
+        "rmse_kcal": 5.33,
+        "bias_kcal": -3.64,
+        "pearson_r": 0.9787,
+        "spearman_rho": 0.9314
+      },
+      "step_barriers_62": {
+        "mae_kcal": 3.92,
+        "rmse_kcal": 4.64,
+        "bias_kcal": -0.8,
+        "pearson_r": 0.9758,
+        "spearman_rho": 0.9509
+      }
+    },
+    "gfn2_xtb": {
+      "nodes_rel_17": {
+        "mae_kcal": 7.11,
+        "rmse_kcal": 8.9,
+        "bias_kcal": 3.24,
+        "pearson_r": 0.9422,
+        "spearman_rho": 0.6936
+      },
+      "ts_rel_62": {
+        "mae_kcal": 5.06,
+        "rmse_kcal": 6.17,
+        "bias_kcal": -2.59,
+        "pearson_r": 0.9511,
+        "spearman_rho": 0.8527
+      },
+      "step_barriers_62": {
+        "mae_kcal": 4.99,
+        "rmse_kcal": 6.05,
+        "bias_kcal": -4.52,
+        "pearson_r": 0.9818,
+        "spearman_rho": 0.9772
+      }
+    }
+  },
+  "routes": {
+    "CO2_aziridine_1step": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          20.85
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0008",
+            "imag_freq_cm1": -635.8,
+            "ts_rel_kcal": 83.46,
+            "step_barrier_kcal": 83.46
+          }
+        ],
+        "peak_ts_rel_kcal": 83.46,
+        "max_step_barrier_kcal": 83.46
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          17.22
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0026",
+            "imag_freq_cm1": -635.9,
+            "ts_rel_kcal": 76.92,
+            "step_barrier_kcal": 76.92
+          }
+        ],
+        "peak_ts_rel_kcal": 76.92,
+        "max_step_barrier_kcal": 76.92
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          18.19
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0008",
+            "imag_freq_cm1": -635.8,
+            "ts_rel_kcal": 81.4,
+            "step_barrier_kcal": 81.4
+          }
+        ],
+        "peak_ts_rel_kcal": 81.4,
+        "max_step_barrier_kcal": 81.4
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          20.82
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0008",
+            "imag_freq_cm1": -635.8,
+            "ts_rel_kcal": 80.15,
+            "step_barrier_kcal": 80.15
+          }
+        ],
+        "peak_ts_rel_kcal": 80.15,
+        "max_step_barrier_kcal": 80.15
+      }
+    },
+    "CO2_aziridine_3step": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_3afb0b0454513665",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          18.95,
+          24.91,
+          20.85
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0011",
+            "imag_freq_cm1": -1947.2,
+            "ts_rel_kcal": 61.29,
+            "step_barrier_kcal": 61.29
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_3afb0b0454513665",
+            "edge_id": "edge_0037",
+            "imag_freq_cm1": -592.8,
+            "ts_rel_kcal": 84.51,
+            "step_barrier_kcal": 65.56
+          },
+          {
+            "from": "state_3afb0b0454513665",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0041",
+            "imag_freq_cm1": -1801.7,
+            "ts_rel_kcal": 60.64,
+            "step_barrier_kcal": 35.72
+          }
+        ],
+        "peak_ts_rel_kcal": 84.51,
+        "max_step_barrier_kcal": 65.56
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_3afb0b0454513665",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          15.78,
+          23.75,
+          17.22
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 56.09,
+            "step_barrier_kcal": 56.09
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_3afb0b0454513665",
+            "edge_id": "edge_0037",
+            "imag_freq_cm1": -592.8,
+            "ts_rel_kcal": 75.72,
+            "step_barrier_kcal": 59.94
+          },
+          {
+            "from": "state_3afb0b0454513665",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0039",
+            "imag_freq_cm1": -1801.8,
+            "ts_rel_kcal": 59.9,
+            "step_barrier_kcal": 36.15
+          }
+        ],
+        "peak_ts_rel_kcal": 75.72,
+        "max_step_barrier_kcal": 59.94
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_3afb0b0454513665",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          16.71,
+          22.22,
+          18.19
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 54.52,
+            "step_barrier_kcal": 54.52
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_3afb0b0454513665",
+            "edge_id": "edge_0037",
+            "imag_freq_cm1": -592.8,
+            "ts_rel_kcal": 76.58,
+            "step_barrier_kcal": 59.87
+          },
+          {
+            "from": "state_3afb0b0454513665",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0041",
+            "imag_freq_cm1": -1801.7,
+            "ts_rel_kcal": 61.37,
+            "step_barrier_kcal": 39.15
+          }
+        ],
+        "peak_ts_rel_kcal": 76.58,
+        "max_step_barrier_kcal": 59.87
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_3afb0b0454513665",
+          "state_2f61c1daea9a42d7"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          10.64,
+          20.29,
+          20.82
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 48.34,
+            "step_barrier_kcal": 48.34
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_3afb0b0454513665",
+            "edge_id": "edge_0040",
+            "imag_freq_cm1": -553.1,
+            "ts_rel_kcal": 78.89,
+            "step_barrier_kcal": 68.25
+          },
+          {
+            "from": "state_3afb0b0454513665",
+            "to": "state_2f61c1daea9a42d7",
+            "edge_id": "edge_0041",
+            "imag_freq_cm1": -1801.7,
+            "ts_rel_kcal": 53.72,
+            "step_barrier_kcal": 33.43
+          }
+        ],
+        "peak_ts_rel_kcal": 78.89,
+        "max_step_barrier_kcal": 68.25
+      }
+    },
+    "CO2_imine_1step": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          6.35
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 81.68,
+            "step_barrier_kcal": 81.68
+          }
+        ],
+        "peak_ts_rel_kcal": 81.68,
+        "max_step_barrier_kcal": 81.68
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          -1.76
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 74.02,
+            "step_barrier_kcal": 74.02
+          }
+        ],
+        "peak_ts_rel_kcal": 74.02,
+        "max_step_barrier_kcal": 74.02
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          -0.32
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 86.37,
+            "step_barrier_kcal": 86.37
+          }
+        ],
+        "peak_ts_rel_kcal": 86.37,
+        "max_step_barrier_kcal": 86.37
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          19.04
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 82.34,
+            "step_barrier_kcal": 82.34
+          }
+        ],
+        "peak_ts_rel_kcal": 82.34,
+        "max_step_barrier_kcal": 82.34
+      }
+    },
+    "CO2_imine_3step": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          18.95,
+          14.86,
+          6.35
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0011",
+            "imag_freq_cm1": -1947.2,
+            "ts_rel_kcal": 61.29,
+            "step_barrier_kcal": 61.29
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0012",
+            "imag_freq_cm1": -1198.8,
+            "ts_rel_kcal": 89.16,
+            "step_barrier_kcal": 70.21
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0049",
+            "imag_freq_cm1": -1647.5,
+            "ts_rel_kcal": 47.24,
+            "step_barrier_kcal": 32.38
+          }
+        ],
+        "peak_ts_rel_kcal": 89.16,
+        "max_step_barrier_kcal": 70.21
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          15.78,
+          9.53,
+          -1.76
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 56.09,
+            "step_barrier_kcal": 56.09
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0012",
+            "imag_freq_cm1": -1198.8,
+            "ts_rel_kcal": 77.44,
+            "step_barrier_kcal": 61.67
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0045",
+            "imag_freq_cm1": -1647.5,
+            "ts_rel_kcal": 40.55,
+            "step_barrier_kcal": 31.02
+          }
+        ],
+        "peak_ts_rel_kcal": 77.44,
+        "max_step_barrier_kcal": 61.67
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          16.71,
+          8.83,
+          -0.32
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 54.52,
+            "step_barrier_kcal": 54.52
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0044",
+            "imag_freq_cm1": -1199.4,
+            "ts_rel_kcal": 84.27,
+            "step_barrier_kcal": 67.56
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0050",
+            "imag_freq_cm1": -1704.9,
+            "ts_rel_kcal": 45.57,
+            "step_barrier_kcal": 36.74
+          }
+        ],
+        "peak_ts_rel_kcal": 84.27,
+        "max_step_barrier_kcal": 67.56
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          10.64,
+          23.34,
+          19.04
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 48.34,
+            "step_barrier_kcal": 48.34
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0044",
+            "imag_freq_cm1": -1199.4,
+            "ts_rel_kcal": 87.58,
+            "step_barrier_kcal": 76.94
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0052",
+            "imag_freq_cm1": -1705.0,
+            "ts_rel_kcal": 50.77,
+            "step_barrier_kcal": 27.43
+          }
+        ],
+        "peak_ts_rel_kcal": 87.58,
+        "max_step_barrier_kcal": 76.94
+      }
+    },
+    "CH3CHO_HNCO_1step": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          19.1
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0006",
+            "imag_freq_cm1": -1111.0,
+            "ts_rel_kcal": 104.24,
+            "step_barrier_kcal": 104.24
+          }
+        ],
+        "peak_ts_rel_kcal": 104.24,
+        "max_step_barrier_kcal": 104.24
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          11.59
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0006",
+            "imag_freq_cm1": -1111.0,
+            "ts_rel_kcal": 92.98,
+            "step_barrier_kcal": 92.98
+          }
+        ],
+        "peak_ts_rel_kcal": 92.98,
+        "max_step_barrier_kcal": 92.98
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          11.96
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0006",
+            "imag_freq_cm1": -1111.0,
+            "ts_rel_kcal": 112.18,
+            "step_barrier_kcal": 112.18
+          }
+        ],
+        "peak_ts_rel_kcal": 112.18,
+        "max_step_barrier_kcal": 112.18
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          30.72
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0006",
+            "imag_freq_cm1": -1111.0,
+            "ts_rel_kcal": 103.32,
+            "step_barrier_kcal": 103.32
+          }
+        ],
+        "peak_ts_rel_kcal": 103.32,
+        "max_step_barrier_kcal": 103.32
+      }
+    },
+    "CH3CHO_HNCO_3step_via_CO2_imine": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          6.35,
+          11.03,
+          19.1
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 81.68,
+            "step_barrier_kcal": 81.68
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0057",
+            "imag_freq_cm1": -606.7,
+            "ts_rel_kcal": 49.09,
+            "step_barrier_kcal": 42.74
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0058",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 57.9,
+            "step_barrier_kcal": 46.87
+          }
+        ],
+        "peak_ts_rel_kcal": 81.68,
+        "max_step_barrier_kcal": 81.68
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          -1.76,
+          11.21,
+          11.59
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 74.02,
+            "step_barrier_kcal": 74.02
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0061",
+            "imag_freq_cm1": -606.5,
+            "ts_rel_kcal": 44.43,
+            "step_barrier_kcal": 46.18
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0055",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 51.09,
+            "step_barrier_kcal": 39.88
+          }
+        ],
+        "peak_ts_rel_kcal": 74.02,
+        "max_step_barrier_kcal": 74.02
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          -0.32,
+          10.76,
+          11.96
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 86.37,
+            "step_barrier_kcal": 86.37
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0057",
+            "imag_freq_cm1": -606.7,
+            "ts_rel_kcal": 41.53,
+            "step_barrier_kcal": 41.84
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0060",
+            "imag_freq_cm1": -667.2,
+            "ts_rel_kcal": 51.29,
+            "step_barrier_kcal": 40.52
+          }
+        ],
+        "peak_ts_rel_kcal": 86.37,
+        "max_step_barrier_kcal": 86.37
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          19.04,
+          15.32,
+          30.72
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0010",
+            "imag_freq_cm1": -940.9,
+            "ts_rel_kcal": 82.34,
+            "step_barrier_kcal": 82.34
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0061",
+            "imag_freq_cm1": -606.5,
+            "ts_rel_kcal": 51.58,
+            "step_barrier_kcal": 32.54
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0055",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 59.99,
+            "step_barrier_kcal": 44.67
+          }
+        ],
+        "peak_ts_rel_kcal": 82.34,
+        "max_step_barrier_kcal": 82.34
+      }
+    },
+    "CH3CHO_HNCO_5step_via_taut": {
+      "dft_wb97x_631gd": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          18.95,
+          14.86,
+          6.35,
+          11.03,
+          19.1
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0011",
+            "imag_freq_cm1": -1947.2,
+            "ts_rel_kcal": 61.29,
+            "step_barrier_kcal": 61.29
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0012",
+            "imag_freq_cm1": -1198.8,
+            "ts_rel_kcal": 89.16,
+            "step_barrier_kcal": 70.21
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0049",
+            "imag_freq_cm1": -1647.5,
+            "ts_rel_kcal": 47.24,
+            "step_barrier_kcal": 32.38
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0057",
+            "imag_freq_cm1": -606.7,
+            "ts_rel_kcal": 49.09,
+            "step_barrier_kcal": 42.74
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0058",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 57.9,
+            "step_barrier_kcal": 46.87
+          }
+        ],
+        "peak_ts_rel_kcal": 89.16,
+        "max_step_barrier_kcal": 70.21
+      },
+      "aimnet2_rxn": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          15.78,
+          9.53,
+          -1.76,
+          11.21,
+          11.59
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 56.09,
+            "step_barrier_kcal": 56.09
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0012",
+            "imag_freq_cm1": -1198.8,
+            "ts_rel_kcal": 77.44,
+            "step_barrier_kcal": 61.67
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0045",
+            "imag_freq_cm1": -1647.5,
+            "ts_rel_kcal": 40.55,
+            "step_barrier_kcal": 31.02
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0061",
+            "imag_freq_cm1": -606.5,
+            "ts_rel_kcal": 44.43,
+            "step_barrier_kcal": 46.18
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0055",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 51.09,
+            "step_barrier_kcal": 39.88
+          }
+        ],
+        "peak_ts_rel_kcal": 77.44,
+        "max_step_barrier_kcal": 61.67
+      },
+      "aimnet2_wb97m_d3": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          16.71,
+          8.83,
+          -0.32,
+          10.76,
+          11.96
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 54.52,
+            "step_barrier_kcal": 54.52
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0044",
+            "imag_freq_cm1": -1199.4,
+            "ts_rel_kcal": 84.27,
+            "step_barrier_kcal": 67.56
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0050",
+            "imag_freq_cm1": -1704.9,
+            "ts_rel_kcal": 45.57,
+            "step_barrier_kcal": 36.74
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0057",
+            "imag_freq_cm1": -606.7,
+            "ts_rel_kcal": 41.53,
+            "step_barrier_kcal": 41.84
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0060",
+            "imag_freq_cm1": -667.2,
+            "ts_rel_kcal": 51.29,
+            "step_barrier_kcal": 40.52
+          }
+        ],
+        "peak_ts_rel_kcal": 84.27,
+        "max_step_barrier_kcal": 67.56
+      },
+      "gfn2_xtb": {
+        "nodes": [
+          "state_dbd85e5b00c6d617",
+          "state_997170778e37980f",
+          "state_6b7d5245b7f371d3",
+          "state_461365defa0f6ffb",
+          "state_882823d02f309ce3",
+          "state_78d17efee38475b9"
+        ],
+        "node_rel_kcal": [
+          0.0,
+          10.64,
+          23.34,
+          19.04,
+          15.32,
+          30.72
+        ],
+        "steps": [
+          {
+            "from": "state_dbd85e5b00c6d617",
+            "to": "state_997170778e37980f",
+            "edge_id": "edge_0001",
+            "imag_freq_cm1": -1947.4,
+            "ts_rel_kcal": 48.34,
+            "step_barrier_kcal": 48.34
+          },
+          {
+            "from": "state_997170778e37980f",
+            "to": "state_6b7d5245b7f371d3",
+            "edge_id": "edge_0044",
+            "imag_freq_cm1": -1199.4,
+            "ts_rel_kcal": 87.58,
+            "step_barrier_kcal": 76.94
+          },
+          {
+            "from": "state_6b7d5245b7f371d3",
+            "to": "state_461365defa0f6ffb",
+            "edge_id": "edge_0052",
+            "imag_freq_cm1": -1705.0,
+            "ts_rel_kcal": 50.77,
+            "step_barrier_kcal": 27.43
+          },
+          {
+            "from": "state_461365defa0f6ffb",
+            "to": "state_882823d02f309ce3",
+            "edge_id": "edge_0061",
+            "imag_freq_cm1": -606.5,
+            "ts_rel_kcal": 51.58,
+            "step_barrier_kcal": 32.54
+          },
+          {
+            "from": "state_882823d02f309ce3",
+            "to": "state_78d17efee38475b9",
+            "edge_id": "edge_0055",
+            "imag_freq_cm1": -659.7,
+            "ts_rel_kcal": 59.99,
+            "step_barrier_kcal": 44.67
+          }
+        ],
+        "peak_ts_rel_kcal": 87.58,
+        "max_step_barrier_kcal": 76.94
+      }
+    }
+  },
+  "nodes": {
+    "state_dbd85e5b00c6d617": {
+      "connectivity_key": "[H]N1C(O)OC([H])([H])C1([H])[H]",
+      "discovered_round": 0,
+      "rel_dft_wb97x_631gd_kcal": 0.0,
+      "rel_aimnet2_rxn_kcal": 0.0,
+      "rel_aimnet2_wb97m_d3_kcal": 0.0,
+      "rel_gfn2_xtb_kcal": 0.0
+    },
+    "state_997170778e37980f": {
+      "connectivity_key": "[H]OC1NC([H])([H])C([H])([H])O1",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 18.95,
+      "rel_aimnet2_rxn_kcal": 15.78,
+      "rel_aimnet2_wb97m_d3_kcal": 16.71,
+      "rel_gfn2_xtb_kcal": 10.64
+    },
+    "state_2f61c1daea9a42d7": {
+      "connectivity_key": "OCO.[H]N1C([H])([H])C1([H])[H]",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 20.85,
+      "rel_aimnet2_rxn_kcal": 17.22,
+      "rel_aimnet2_wb97m_d3_kcal": 18.19,
+      "rel_gfn2_xtb_kcal": 20.82
+    },
+    "state_461365defa0f6ffb": {
+      "connectivity_key": "OCO.[H]NC([H])C([H])([H])[H]",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 6.35,
+      "rel_aimnet2_rxn_kcal": -1.76,
+      "rel_aimnet2_wb97m_d3_kcal": -0.32,
+      "rel_gfn2_xtb_kcal": 19.04
+    },
+    "state_eca20695db5f5ca3": {
+      "connectivity_key": "[H]OC([H])([H])C([H])([H])NCO",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 21.64,
+      "rel_aimnet2_rxn_kcal": 15.01,
+      "rel_aimnet2_wb97m_d3_kcal": 15.51,
+      "rel_gfn2_xtb_kcal": 16.37
+    },
+    "state_78d17efee38475b9": {
+      "connectivity_key": "[H]C(O)C([H])([H])[H].[H]NCO",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 19.1,
+      "rel_aimnet2_rxn_kcal": 11.59,
+      "rel_aimnet2_wb97m_d3_kcal": 11.96,
+      "rel_gfn2_xtb_kcal": 30.72
+    },
+    "state_586461bb1d4572b7": {
+      "connectivity_key": "[H]C(O)N([H])C([H])([H])C([H])O",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 19.81,
+      "rel_aimnet2_rxn_kcal": 16.29,
+      "rel_aimnet2_wb97m_d3_kcal": 15.93,
+      "rel_gfn2_xtb_kcal": 37.11
+    },
+    "state_638d25aed0672ac3": {
+      "connectivity_key": "[H]CC([H])([H])N([H])C(O)O[H]",
+      "discovered_round": 1,
+      "rel_dft_wb97x_631gd_kcal": 101.3,
+      "rel_aimnet2_rxn_kcal": 88.71,
+      "rel_aimnet2_wb97m_d3_kcal": 95.07,
+      "rel_gfn2_xtb_kcal": 101.11
+    },
+    "state_3afb0b0454513665": {
+      "connectivity_key": "[H]OC(O)N1C([H])([H])C1([H])[H]",
+      "discovered_round": 2,
+      "rel_dft_wb97x_631gd_kcal": 24.91,
+      "rel_aimnet2_rxn_kcal": 23.75,
+      "rel_aimnet2_wb97m_d3_kcal": 22.22,
+      "rel_gfn2_xtb_kcal": 20.29
+    },
+    "state_6b7d5245b7f371d3": {
+      "connectivity_key": "[H]OC(O)NC([H])C([H])([H])[H]",
+      "discovered_round": 2,
+      "rel_dft_wb97x_631gd_kcal": 14.86,
+      "rel_aimnet2_rxn_kcal": 9.53,
+      "rel_aimnet2_wb97m_d3_kcal": 8.83,
+      "rel_gfn2_xtb_kcal": 23.34
+    },
+    "state_882823d02f309ce3": {
+      "connectivity_key": "[H]N1C(O)OC1([H])C([H])([H])[H]",
+      "discovered_round": 2,
+      "rel_dft_wb97x_631gd_kcal": 11.03,
+      "rel_aimnet2_rxn_kcal": 11.21,
+      "rel_aimnet2_wb97m_d3_kcal": 10.76,
+      "rel_gfn2_xtb_kcal": 15.32
+    },
+    "state_a8d72d80520622c6": {
+      "connectivity_key": "[H]NC(C(O)O[H])C([H])([H])[H]",
+      "discovered_round": 2,
+      "rel_dft_wb97x_631gd_kcal": 20.66,
+      "rel_aimnet2_rxn_kcal": 12.79,
+      "rel_aimnet2_wb97m_d3_kcal": 13.47,
+      "rel_gfn2_xtb_kcal": 39.82
+    },
+    "state_9df44e76dafb151f": {
+      "connectivity_key": "[H]N1OC(O)C1([H])C([H])([H])[H]",
+      "discovered_round": 2,
+      "rel_dft_wb97x_631gd_kcal": 53.3,
+      "rel_aimnet2_rxn_kcal": 53.37,
+      "rel_aimnet2_wb97m_d3_kcal": 53.7,
+      "rel_gfn2_xtb_kcal": 60.95
+    },
+    "state_211032967d5bdf8b": {
+      "connectivity_key": "[H]OC(O)N(C([H])[H])C([H])[H]",
+      "discovered_round": 3,
+      "rel_dft_wb97x_631gd_kcal": 81.11,
+      "rel_aimnet2_rxn_kcal": 70.82,
+      "rel_aimnet2_wb97m_d3_kcal": 86.34,
+      "rel_gfn2_xtb_kcal": 74.37
+    },
+    "state_4050ecba55ea3c2b": {
+      "connectivity_key": "[H]OC(NC([H])C([H])[H])O[H]",
+      "discovered_round": 3,
+      "rel_dft_wb97x_631gd_kcal": 32.21,
+      "rel_aimnet2_rxn_kcal": 21.27,
+      "rel_aimnet2_wb97m_d3_kcal": 21.51,
+      "rel_gfn2_xtb_kcal": 34.2
+    },
+    "state_037b8b7b40f93ea0": {
+      "connectivity_key": "[H]OC1NC([H])(C([H])([H])[H])O1",
+      "discovered_round": 3,
+      "rel_dft_wb97x_631gd_kcal": 33.63,
+      "rel_aimnet2_rxn_kcal": 31.2,
+      "rel_aimnet2_wb97m_d3_kcal": 32.11,
+      "rel_gfn2_xtb_kcal": 32.59
+    },
+    "state_85490d64a5a365e4": {
+      "connectivity_key": "[H]OC([H])(NCO)C([H])([H])[H]",
+      "discovered_round": 3,
+      "rel_dft_wb97x_631gd_kcal": 15.08,
+      "rel_aimnet2_rxn_kcal": 8.91,
+      "rel_aimnet2_wb97m_d3_kcal": 8.92,
+      "rel_gfn2_xtb_kcal": 8.41
+    },
+    "state_25d2af8f0585b7bd": {
+      "connectivity_key": "[H]OC(O)N([H])C([H])C([H])[H]",
+      "discovered_round": 3,
+      "rel_dft_wb97x_631gd_kcal": 17.81,
+      "rel_aimnet2_rxn_kcal": 8.65,
+      "rel_aimnet2_wb97m_d3_kcal": 8.38,
+      "rel_gfn2_xtb_kcal": 22.55
+    }
+  }
+}

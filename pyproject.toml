@@ -12,6 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "xtbflow contributors" }]
 dependencies = [
   "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
   "torch>=2.10,<2.11",
 ]
 
@@ -44,6 +45,7 @@ packages = [
   "xtbflow.training",
   "xtbflow.physics",
   "xtbflow.sampling",
+  "xtbflow.single_ended",
   "xtbflow.evaluation",
   "xtbflow.validation",
   "xtbflow.governance",

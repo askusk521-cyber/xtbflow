@@ -1,0 +1,31 @@
+{
+  "name": "endpoint_simulator",
+  "description": "ReactNexus S3 Nexus-Simulator: deterministic SE(3)-equivariant residual endpoint predictor oriented toward lower-energy basin with sigma_c=0.10 Å TS noise and lambda_d=10 interatomic distance loss.",
+  "model": {
+    "scalar_dim": 160,
+    "vector_dim": 40,
+    "edge_dim": 80,
+    "n_layers": 6,
+    "n_rbf": 48,
+    "r_cut": 6.0,
+    "use_pair_updates": true,
+    "input_noise_sigma": 0.10,
+    "clean_input_prob": 0.20,
+    "distance_loss_weight": 10.0
+  },
+  "train": {
+    "steps": 50000,
+    "batch_size": 64,
+    "lr": 0.0005,
+    "min_lr": 1e-06,
+    "beta1": 0.95,
+    "beta2": 0.999,
+    "weight_decay": 1e-06,
+    "warmup_steps": 500,
+    "grad_clip": 2.0,
+    "ema_decay": 0.999,
+    "ema_start": 500,
+    "eval_every": 10000,
+    "num_workers": 4
+  }
+}

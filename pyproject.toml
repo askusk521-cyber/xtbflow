@@ -46,6 +46,7 @@ packages = [
   "xtbflow.physics",
   "xtbflow.sampling",
   "xtbflow.single_ended",
+  "xtbflow.rlvr",
   "xtbflow.evaluation",
   "xtbflow.validation",
   "xtbflow.governance",

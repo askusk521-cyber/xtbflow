@@ -513,6 +513,11 @@
       "bytes": 0
     },
     {
+      "path": "data/manifests/v2_ood_splits.json",
+      "sha256": "a548e4d9e1a06b5ff74314154b6fd2c949f1fa751f4d48d636aa90d735f8069d",
+      "bytes": 8624
+    },
+    {
       "path": "data/pairs/spice2_openff_256_20260929.jsonl",
       "sha256": "f7c462b58d45ee4ced7ddc9eee2eadc5df72b8b526e8df2feef1d341be9a1fc2",
       "bytes": 3890116
@@ -1338,6 +1343,11 @@
       "bytes": 155056
     },
     {
+      "path": "docs/evidence/v2_0_oracle_and_data_20261214.json",
+      "sha256": "1b27822b3f316f785170ae00a72d4b856af504ce36aa8e2dc8aa066a46b13b3f",
+      "bytes": 12103
+    },
+    {
       "path": "docs/evidence/workflow_b_software_acceptance_20260929.json",
       "sha256": "2fe89dcd76c896b6f9949e7aec55781568b37f6bc2c1c89a5fb3bfd210080da9",
       "bytes": 4166
@@ -1554,8 +1564,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "3e10909ceba8e76e49fa3f7cc00dcb9e66ef72b21029be2cae2875cdef081093",
-      "bytes": 1352
+      "sha256": "4a9a44acbb583ac65fe0973affa94cb0f311a9568c12a9693864453236b263b1",
+      "bytes": 1370
     },
     {
       "path": "schemas/calculator_protocol.schema.json",
@@ -1923,6 +1933,11 @@
       "bytes": 14749
     },
     {
+      "path": "scripts/v2_0_qualify_and_freeze.py",
+      "sha256": "d283ff435e209854232faebe67c89682335f9ab3090db740a351220693a112fa",
+      "bytes": 18122
+    },
+    {
       "path": "scripts/validate_bootstrap.py",
       "sha256": "47dd56659b5663d44691397ac0d15ab053b7bbc0d0398cf79ebc7781a4dbb318",
       "bytes": 3503
@@ -2181,6 +2196,26 @@
       "path": "src/xtbflow/proposals/roles.py",
       "sha256": "cb430a028cf64265dffd79a0ddb2399051ca24e349eb82ccfc3ac7964a6bb155",
       "bytes": 2667
+    },
+    {
+      "path": "src/xtbflow/rlvr/__init__.py",
+      "sha256": "31f8bce6b8ee965c80d13956ee5f348cbb3d6c15a0906cc0e51a3046c6500323",
+      "bytes": 1258
+    },
+    {
+      "path": "src/xtbflow/rlvr/datasets.py",
+      "sha256": "999d31e1bac917fe37cc60e69995723362103da03edb17c71848199556a9d5ad",
+      "bytes": 35579
+    },
+    {
+      "path": "src/xtbflow/rlvr/geometry.py",
+      "sha256": "9cf17cc899451614b7c1e6d074d27031e3f1089500b76b78a96cd65130c402aa",
+      "bytes": 22138
+    },
+    {
+      "path": "src/xtbflow/rlvr/oracles.py",
+      "sha256": "497adf1f3d348cd6d5fdcafc4c8b7b801a35074f7efd346b9614765a7b47975f",
+      "bytes": 39283
     },
     {
       "path": "src/xtbflow/runtime/__init__.py",
@@ -2681,6 +2716,11 @@
       "path": "tests/test_transition1x_track_b_audit.py",
       "sha256": "48cd4fda1c9dfe68269c157fedcc020bbe9c0dd20cde6eecf5d8b2d3e5c7d104",
       "bytes": 4964
+    },
+    {
+      "path": "tests/test_v2_oracles_and_datasets.py",
+      "sha256": "d8445fb86b0a251f90f3a0d042088b5185606194298fa4d681fe9e4fa87ce0a1",
+      "bytes": 5277
     },
     {
       "path": "tests/test_workflow_b_protocol.py",
